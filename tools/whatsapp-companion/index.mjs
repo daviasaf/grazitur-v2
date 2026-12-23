@@ -1,5 +1,7 @@
 import whatsapp from 'whatsapp-web.js'
 import qrcode from 'qrcode-terminal'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
 
 const { Client, LocalAuth } = whatsapp
 
@@ -9,7 +11,7 @@ if (!apiUrl.startsWith('https://') || token.length < 32 || token.startsWith('COL
   throw new Error('Configure URL HTTPS e token no arquivo .env antes de iniciar.')
 }
 
-const client = new Client({ authStrategy: new LocalAuth({ dataPath: '.wwebjs_auth' }) })
+const client = new Client({ authStrategy: new LocalAuth({ dataPath: join(homedir(), '.config', 'grazitur-whatsapp', 'session') }) })
 let ready = false
 
 client.on('qr', code => {
