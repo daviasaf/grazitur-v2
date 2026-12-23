@@ -113,6 +113,10 @@
             <div class="page-heading"><div><h2>Base de Passageiros</h2><p>Cadastros, familiares, guias e vínculo com excursões.</p></div><div class="toolbar-actions passenger-toolbar-actions"><input v-model="buscaUser" class="form-control" placeholder="Buscar passageiro..."><button class="gt-btn gt-btn-primary" @click="abrirNovoUser"><span class="btn-svg"><svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>Cadastro</button></div></div>
             <PassageirosTabela :usuarios="usuariosFiltrados" @vincular="abrirVincular" @excluir="u => pedirConfirmacao('user', u.id, 'Excluir passageiro', 'Deseja excluir este passageiro?')" />
           </div>
+          <div v-if="active === 'mensagens'" class="admin-view">
+            <div class="page-heading"><div><h2>Mensagens pelo WhatsApp</h2><p>Escolha contatos, revise o texto e acompanhe o envio pelo seu computador.</p></div></div>
+            <AdminWhatsappSender :usuarios="usuarios" />
+          </div>
           <div v-if="active === 'aniversariantes'" class="admin-view">
             <div class="page-heading">
               <div>
