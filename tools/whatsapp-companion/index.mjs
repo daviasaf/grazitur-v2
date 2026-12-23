@@ -1,5 +1,6 @@
 import whatsapp from 'whatsapp-web.js'
 import qrcode from 'qrcode-terminal'
+import { existsSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 
@@ -11,7 +12,17 @@ if (!apiUrl.startsWith('https://') || token.length < 32 || token.startsWith('COL
   throw new Error('Configure URL HTTPS e token no arquivo .env antes de iniciar.')
 }
 
-const client = new Client({ authStrategy: new LocalAuth({ dataPath: join(homedir(), '.config', 'grazitur-whatsapp', 'session') }) })
+// O Brave instalado via Snap já tem permissão AppArmor para o sandbox do Chromium.
+// Seu perfil precisa ficar numa pasta acessível ao Snap.
+const braveSnap = '/snap/bin/brave'
+const useBraveSnap = existsSync(braveSnap)
+const sessionPath = useBraveSnap
+  ? join(homedir(), 'snap', 'brave', 'common', 'grazitur-whatsapp')
+  : join(homedir(), '.config', 'grazitur-whatsapp', 'session')
+const client = new Client({
+  authStrategy: new LocalAuth({ dataPath: sessionPath }),
+  ...(useBraveSnap ? { puppeteer: { executablePath: braveSnap, args: ['--disable-extensions'] } } : {})
+})
 let ready = false
 
 client.on('qr', code => {
