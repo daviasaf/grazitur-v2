@@ -20,6 +20,10 @@ Acesse:
 - Site/passageiro: `http://localhost:3000`
 - Admin: `http://localhost:3000/admin`
 
+## Mensagens pelo WhatsApp
+
+A aba **Mensagens** do painel permite escolher passageiros, revisar um texto e enfileirar envios individuais. O envio depende de um programa aberto no computador do administrador. A tabela `turismo_whatsapp_outbox` é criada pela migration versionada em `supabase/migrations/`; configure as duas variáveis `GRAZITUR_WHATSAPP_*` de `.env.example` antes de usar. Veja [a preparação do programa local](tools/whatsapp-companion/README.md). O painel não confirma a entrega ao destinatário e não repete automaticamente tentativas incertas.
+
 Credenciais padrão no `.env.example`:
 
 ```env

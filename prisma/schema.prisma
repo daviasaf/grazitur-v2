@@ -33,6 +33,7 @@ model User {
   kinshipsTo     TurismoUserKinship[]   @relation("TurismoKinshipTarget")
   excursionLinks TurismoExcursionUser[]
   excursoesGuia  Excursao[]             @relation("GuiaExcursao")
+  whatsappJobs   TurismoWhatsappOutbox[]
   createdAt      DateTime               @default(now())
 
   @@map("turismo_users")
@@ -107,4 +108,20 @@ model TurismoUserKinship {
   @@unique([userId, relativeUserId], map: "turismo_user_kinships_user_id_relative_user_id_key")
   @@index([relativeUserId], map: "turismo_user_kinships_relative_user_id_idx")
   @@map("turismo_user_kinships")
+}
+
+model TurismoWhatsappOutbox {
+  id                String    @id @db.Uuid
+  userId            Int?      @map("user_id")
+  user              User?     @relation(fields: [userId], references: [id], onDelete: SetNull, map: "turismo_whatsapp_outbox_user_id_fkey")
+  messageCiphertext String    @map("message_ciphertext")
+  status            String    @default("pending")
+  claimId           String?   @map("claim_id") @db.Uuid
+  createdAt         DateTime  @default(now()) @map("created_at")
+  claimedAt         DateTime? @map("claimed_at")
+  completedAt       DateTime? @map("completed_at")
+  errorCode         String?   @map("error_code")
+
+  @@index([createdAt(sort: Desc)], map: "turismo_whatsapp_outbox_created_at_idx")
+  @@map("turismo_whatsapp_outbox")
 }
